@@ -20,25 +20,32 @@ public class Program
 
     static string[] Maze =
     {
-            "############################################################",
-            "#S                                                         #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                          #",
-            "#                                                         E#",
-            "############################################################"
-    };
-    public static bool[,] visited = new bool[Maze.Length, Maze[0].Length];
+            "###################################################################################################",
+            "#S                                                                                                #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "#                                                                                                 #",
+            "###################################################################################################"
+};
 
 
 
@@ -131,13 +138,13 @@ public class Program
         timerThread.Start();
         while (!reachedEnd)
         {
-            Console.SetCursorPosition(0, 17);
+            Console.SetCursorPosition(0, 26);
             Console.Write("Time: " + time + " seconds");
 
             Console.SetCursorPosition(x, y);
             Console.Write("X");
 
-            if ((x, y) == (58,15))
+            if ((x, y) == (97, 23))
             {
                 if (time < recordTime)
                 {
@@ -286,11 +293,8 @@ public class Program
                 break;
             }
 
-            if ((pathX, pathY) == (58, 14) || (pathX, pathY) == (57, 15))
+            if ((pathX, pathY) == (97, 23))
             {
-                Maze[13] = Maze[13].Remove(pathX, 1).Insert(pathX, "+");
-                Console.SetCursorPosition(pathX, pathY);
-                Console.Write("+");
                 Console.Clear();
                 CreateWalls();
                 foundWay = true;
@@ -300,9 +304,9 @@ public class Program
 
     public static void CreateWalls()
     {
-       for (int fillingX = 1; fillingX < 59; fillingX++)
+        for (int fillingX = 1; fillingX < 98; fillingX++)
         {
-            for (int fillingY = 1; fillingY < 16; fillingY++)
+            for (int fillingY = 1; fillingY < 24; fillingY++)
             {
                 if (Maze[fillingY][fillingX] == ' ')
                     Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "#");
@@ -311,6 +315,7 @@ public class Program
 
             }
         }
+        Maze[23] = Maze[23].Remove(97, 1).Insert(97, "E");
         Console.SetCursorPosition(0, 0);
 
         foreach (string level in Maze)
