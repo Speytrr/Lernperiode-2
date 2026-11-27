@@ -44,6 +44,7 @@ public class Program
 
     public static void Main()
     {
+        LoadingScreen();
         Console.CursorVisible = false;
         Menu();
     }
@@ -91,7 +92,25 @@ public class Program
             return;
         }
     }
+    static void LoadingScreen()
+    {
+        Console.SetCursorPosition(60, 13);
+        Console.WriteLine("Labyrinth");
+        Console.SetCursorPosition(40, 15);
+        Console.BackgroundColor = ConsoleColor.White;
+        Console.ForegroundColor = ConsoleColor.White;
+        string loadingBar = ("lllllllllllllllllllllllllllllllllllllllllllllllllll");
+        foreach (char buchstabe in loadingBar)
+        {
+            Console.Write(buchstabe);
+            Thread.Sleep(50);
 
+        }
+        Console.SetCursorPosition(0, 0);
+
+        Console.ResetColor();
+        Console.Clear();
+    }
     public static string RecordReader()
     {
         using (StreamReader readrec = new StreamReader("Record.txt"))
