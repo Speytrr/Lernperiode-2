@@ -75,11 +75,13 @@ CreatePath kann die Dead Ends markieren und zurückgehen. Weg geht nicht mehr in
 ## 20.11.2026
 Heute habe ich Wegerstellung fürs Labyrinth abgeschlossen. Man kann mit X Charaktere bis am Ende laufen, es gibt sogar falsche Wegs mit Deadends. Rekordzeit wird gespeichert. 3 Rekordzeiten hat kein Sinn für mich gemacht, deswegen habe ich es weggelassen. Das ganze Labyrinthwand # ist auch blau gemalt.
 ## 27.11.2026 (HA)
+Ich habe Loading screen nach meines Wissens erstellt
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## 27.11.2026 (Planung)
 - [ ] Labyrinthgrösse 2 mal vergrössern
 - [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
-- [ ] Ein Loading Screen für Hauptmenü erstellen
+- [X] Ein Loading Screen für Hauptmenü erstellen
 - [ ] Labyrinthsymbole verändern. Spielercharakter ist "X" und die Wände sind "#". Ich will möglichst bessere Symbole oder Charaktere fürs Labyrinth finden.
 
 
