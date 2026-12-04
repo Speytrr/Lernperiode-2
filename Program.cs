@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Diagnostics;
 using System.Threading;
@@ -51,6 +51,9 @@ public class Program
 
     public static void Main()
     {
+        if (File.Exists("Record.txt"))
+            int.TryParse(File.ReadAllText("Record.txt"), out recordTime);
+
         LoadingScreen();
         Console.CursorVisible = false;
         Menu();
@@ -77,7 +80,7 @@ public class Program
         Console.SetCursorPosition(15, 8);
         Console.WriteLine("Record: " + savedRecord + " seconds");
 
-        
+
         Console.SetCursorPosition(0, 7);
 
 
@@ -120,8 +123,10 @@ public class Program
     }
     public static string RecordReader()
     {
-        using (StreamReader readrec = new StreamReader("Record.txt"))
-            return readrec.ReadLine(); 
+        if (!File.Exists("Record.txt"))
+            return "No record yet!";
+
+        return File.ReadAllText("Record.txt").Trim();
     }
 
     public static void Timer()
@@ -130,11 +135,14 @@ public class Program
         {
             Thread.Sleep(1000);
             time++;
-        }        
+        }
     }
 
     public static void Movement()
     {
+        time = 0;
+        reachedEnd = false;
+        timerThread = new Thread(Timer);
         timerThread.Start();
         while (!reachedEnd)
         {
@@ -146,13 +154,17 @@ public class Program
 
             if ((x, y) == (97, 23))
             {
+                reachedEnd = true;
+
                 if (time < recordTime)
                 {
                     recordTime = time;
-                    using (StreamWriter record = new StreamWriter("Record.txt"))
-                        record.WriteLine(recordTime);
+
+                    File.WriteAllText("Record.txt", recordTime.ToString());
+
+                    Console.SetCursorPosition(0, 27);
+                    Console.WriteLine("NEW RECORD!");
                 }
-                reachedEnd = true;
             }
 
             if (Console.KeyAvailable)
@@ -197,7 +209,7 @@ public class Program
                         x++;
                     }
                 }
-                else if (Maze[y][x] == '#')
+                else if (Maze[y][x] == '#' | Maze[y][x] == '-' | Maze[y][x] == '|' | Maze[y][x] == '+')
                 {
                     if (UserInput.Key == ConsoleKey.UpArrow)
                     {
@@ -239,14 +251,14 @@ public class Program
 
         int changeX = coordinates.Next(4);
         Console.SetCursorPosition(pathX, pathY);
-        
+
         while (!foundWay)
         {
             availableDirections.Clear();
 
             while (!foundWay)
             {
-                
+
                 if (pathY + 2 < Maze.Length && Maze[pathY + 2][pathX] == ' ')
                     availableDirections.Add(0);
 
@@ -312,7 +324,34 @@ public class Program
                     Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "#");
                 else
                     Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, " ");
+            }
+        }
+        string[] fakeMaze = (string[])Maze.Clone();
 
+        fakeMaze = Maze;
+        for (int fillingX = 1; fillingX < 98; fillingX++)
+        {
+            for (int fillingY = 1; fillingY < 24; fillingY++)
+            {
+                if (fakeMaze[fillingY][fillingX] == '#')
+                {
+                    int sides = 0;
+                    if (fakeMaze[fillingY][fillingX - 1] == '#' || fakeMaze[fillingY][fillingX + 1] == '#')
+                    {
+                        Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "-");
+                        sides++;
+                    }
+                    if (fakeMaze[fillingY - 1][fillingX] == '#' || fakeMaze[fillingY + 1][fillingX] == '#')
+                    {
+                        Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "|");
+                        sides++;
+                    }
+                    if (sides == 2)
+                    {
+                        Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "+");
+                    }
+
+                }
             }
         }
         Maze[23] = Maze[23].Remove(97, 1).Insert(97, "E");
@@ -322,7 +361,7 @@ public class Program
         {
             foreach (char c in level)
             {
-                if (c == '#')
+                if (c == '#' || c == '-' || c == '|' || c == '+')
                     Console.ForegroundColor = ConsoleColor.DarkBlue;
                 else
                     Console.ForegroundColor = ConsoleColor.Gray;
