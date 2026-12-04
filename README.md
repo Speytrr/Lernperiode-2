@@ -89,9 +89,11 @@ Ich habe Loading screen nach meines Wissens erstellt
 Ich habe Labyrinth 2 mal vergrössert und alle Angaben, die mit dem Grösse zu tun angepasst. Ich habe bemerkt, dass Rekordzeit nicht richtig funktioniert und probiert zum fixen aber es ist nicht ganz fertig 
 
 ## 04.12.2026 (HA)
+Ich habe Aussehen von Charaktere verbessert, die Ecken bleiben immer noch als #, das muss ich noch reparieren. Record Time funktioniert auch richtig
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## 27.11.2026 (Planung)
 - [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
-- [ ] Labyrinthsymbole verändern. Spielercharakter ist "X" und die Wände sind "#". Ich will möglichst bessere Symbole oder Charaktere fürs Labyrinth finden.
-- [ ] Rekord Funktion reparieren, damit nicht jedes mal das neue Zeit gespeichert wird.
+- [X] Labyrinthsymbole verändern. Spielercharakter ist "X" und die Wände sind "#". Ich will möglichst bessere Symbole oder Charaktere fürs Labyrinth finden.
+- [X] Rekord Funktion reparieren, damit nicht jedes mal das neue Zeit gespeichert wird.
 
