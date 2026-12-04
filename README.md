@@ -92,8 +92,21 @@ Ich habe Labyrinth 2 mal vergrössert und alle Angaben, die mit dem Grösse zu t
 Ich habe Aussehen von Charaktere verbessert, die Ecken bleiben immer noch als #, das muss ich noch reparieren. Record Time funktioniert auch richtig
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## 27.11.2026 (Planung)
+## 04.12.2026 (Planung)
 - [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
 - [X] Labyrinthsymbole verändern. Spielercharakter ist "X" und die Wände sind "#". Ich will möglichst bessere Symbole oder Charaktere fürs Labyrinth finden.
 - [X] Rekord Funktion reparieren, damit nicht jedes mal das neue Zeit gespeichert wird.
+
+## 04.12.2026
+Ich habe die erste Puzzle auf Advent of Code gemacht
+https://www.codedex.io/ ich habe Grundlagen von JavaScript gelernt
+Ich habe Kishan beim Programmieren geholfen
+
+## 11.12.2026 (HA)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## 11.12.2026 (Planung)
+- [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
+- [ ] Advent of Code Day 2 erledigen
+- [ ] Aussehen Bugs korrigieren, alle "#"
+- [ ] Easy und Hard options wirklich funktionierbar machen
 
