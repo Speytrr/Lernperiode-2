@@ -103,10 +103,26 @@ https://www.codedex.io/ ich habe Grundlagen von JavaScript gelernt
 Ich habe Kishan beim Programmieren geholfen
 
 ## 11.12.2026 (HA)
+Advent of Code Day 2 gemacht
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## 11.12.2026 (Planung)
-- [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
-- [ ] Advent of Code Day 2 erledigen
-- [ ] Aussehen Bugs korrigieren, alle "#"
+- [X] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
+- [X] Advent of Code Day 2 erledigen
+- [X] Aussehen Bugs korrigieren, alle "#"
 - [ ] Easy und Hard options wirklich funktionierbar machen
 
+## 11.12.2026
+Ich habe Aussehen komplett mit ASCII box-drawing characters geändert und "#" Bugs angepasst. Ich habe auch paar loops in Labyrinth gemacht, durch Löschen des paar "-" und "|" charaktere. Aber falsche Wege muss ich noch weiterentwickeln.
+## 18.12.2026 (HA)
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## 18.12.2026 (Planung)
+- [ ] Advent of Code Tag 3 lösen
+- [ ] Beim labyrinth Ende ein Animation oder Ein Win Bildschirm machen
+- [ ] Charakter Bewegung für andere Keys erlauben (W,A,S,D)
+- [ ] Fertiges Prokekt Abschnitt im readme und Reflexion schreiben
+- [ ] Easy und Hard options wirklich funktionierbar machen
+- [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
+
+## 18.12.2026
