@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Diagnostics;
 using System.Threading;
@@ -54,7 +54,7 @@ public class Program
         if (File.Exists("Record.txt"))
             int.TryParse(File.ReadAllText("Record.txt"), out recordTime);
 
-        LoadingScreen();
+        //LoadingScreen();
         Console.CursorVisible = false;
         Menu();
     }
@@ -209,7 +209,7 @@ public class Program
                         x++;
                     }
                 }
-                else if (Maze[y][x] == '#' | Maze[y][x] == '-' | Maze[y][x] == '|' | Maze[y][x] == '+')
+                else if (Maze[y][x] == '#' || Maze[y][x] == '─' || Maze[y][x] == '│' || Maze[y][x] == '┌' || Maze[y][x] == '┐' || Maze[y][x] == '└' || Maze[y][x] == '┘' || Maze[y][x] == '├' || Maze[y][x] == '┤' || Maze[y][x] == '┬' || Maze[y][x] == '┴' || Maze[y][x] == '┼')
                 {
                     if (UserInput.Key == ConsoleKey.UpArrow)
                     {
@@ -328,32 +328,100 @@ public class Program
         }
         string[] fakeMaze = (string[])Maze.Clone();
 
-        fakeMaze = Maze;
-        for (int fillingX = 1; fillingX < 98; fillingX++)
+        for (int y = 1; y < 24; y++)
         {
-            for (int fillingY = 1; fillingY < 24; fillingY++)
+            for (int x = 1; x < 98; x++)
             {
-                if (fakeMaze[fillingY][fillingX] == '#')
-                {
-                    int sides = 0;
-                    if (fakeMaze[fillingY][fillingX - 1] == '#' || fakeMaze[fillingY][fillingX + 1] == '#')
-                    {
-                        Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "-");
-                        sides++;
-                    }
-                    if (fakeMaze[fillingY - 1][fillingX] == '#' || fakeMaze[fillingY + 1][fillingX] == '#')
-                    {
-                        Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "|");
-                        sides++;
-                    }
-                    if (sides == 2)
-                    {
-                        Maze[fillingY] = Maze[fillingY].Remove(fillingX, 1).Insert(fillingX, "+");
-                    }
+                if (fakeMaze[y][x] != '#')
+                    continue;
 
+                bool up = fakeMaze[y - 1][x] == '#';
+                bool down = fakeMaze[y + 1][x] == '#';
+                bool left = fakeMaze[y][x - 1] == '#';
+                bool right = fakeMaze[y][x + 1] == '#';
+
+                char result = '#';
+                //ASCII box-drawing characters
+                if (left && right && !up && !down)
+                    result = '─';
+                else if (up && down && !left && !right)
+                    result = '│';
+                else if (right && down && !left && !up)
+                    result = '┌';
+                else if (left && down && !right && !up)
+                    result = '┐';
+                else if (right && up && !left && !down)
+                    result = '└';
+                else if (left && up && !right && !down)
+                    result = '┘';
+                else if (up && down && right && !left)
+                    result = '├';
+                else if (up && down && left && !right)
+                    result = '┤';
+                else if (left && right && down && !up)
+                    result = '┬';
+                else if (left && right && up && !down)
+                    result = '┴';
+                else if (up && down && left && right)
+                    result = '┼';
+                else if (left || right)
+                    result = '─';
+                else if (up || down)
+                    result = '│';
+
+                Maze[y] = Maze[y].Remove(x, 1).Insert(x, result.ToString());
+            }
+        }
+
+        var random = new Random();
+
+        int openedWalls = 0;
+        int attempts = 0;
+
+        while (openedWalls < 10 && attempts < 100)
+        {
+            attempts++;
+
+            int coordinatesX = random.Next(1, 98);
+            int coordinatesY = random.Next(1, 24);
+
+            if (Maze[coordinatesY][coordinatesX] == '│')
+            {
+                bool left = Maze[coordinatesY][coordinatesX - 1] == ' ';
+                bool right = Maze[coordinatesY][coordinatesX + 1] == ' ';
+
+                if (left && right)
+                {
+                    Maze[coordinatesY] = Maze[coordinatesY].Remove(coordinatesX, 1).Insert(coordinatesX, " ");
+                    openedWalls++;
                 }
             }
         }
+
+        openedWalls = 0;
+        attempts = 0;
+
+        while (openedWalls < 10 && attempts < 100)
+        {
+            attempts++;
+
+            int coordinatesX = random.Next(1, 98);
+            int coordinatesY = random.Next(1, 24);
+
+            if (Maze[coordinatesY][coordinatesX] == '─')
+            {
+                bool down = Maze[coordinatesY - 1][coordinatesX] == ' ';
+                bool up = Maze[coordinatesY + 1][coordinatesX] == ' ';
+
+                if (down && up)
+                {
+                    Maze[coordinatesY] = Maze[coordinatesY].Remove(coordinatesX, 1).Insert(coordinatesX, " ");
+                    openedWalls++;
+                }
+            }
+        }
+
+
         Maze[23] = Maze[23].Remove(97, 1).Insert(97, "E");
         Console.SetCursorPosition(0, 0);
 
@@ -361,8 +429,8 @@ public class Program
         {
             foreach (char c in level)
             {
-                if (c == '#' || c == '-' || c == '|' || c == '+')
-                    Console.ForegroundColor = ConsoleColor.DarkBlue;
+                if (c == '#' || c == '─' || c == '│' || c == '┌' || c == '┐' || c == '└' || c == '┘' || c == '├' || c == '┤' || c == '┬' || c == '┴' || c == '┼') 
+                    Console.ForegroundColor = ConsoleColor.Cyan;
                 else
                     Console.ForegroundColor = ConsoleColor.Gray;
 
