@@ -13,7 +13,6 @@ Mein Programm is ein Labyrinth Spiel mit Easy und Hard Optionen, Es gibt Rekord 
 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 ## 16.10.2026
 - [X] Spiel-Charakter erstellen
 - [X] Ein Raum für Labyrinth erstellen
