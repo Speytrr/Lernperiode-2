@@ -2,6 +2,17 @@
 16.10.2026
 Labyrinth Spiel
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Fertiges Projekt
+Mein Programm is ein Labyrinth Spiel mit Easy und Hard Optionen, Es gibt Rekord Zeit für beide Optionen und die werden immer gespeichert. Das Charakter kann man mit arrow keys oder mit wasd bewegen. Labyrinth Wände sind mit ASCII gemacht.
+<img width="233" height="155" alt="Screenshot 2026-12-18 141321" src="https://github.com/user-attachments/assets/5ebf9f3a-5a76-4d89-b8fe-a7b4125a7c51" />
+<img width="233" height="155" alt="Screenshot 2026-12-18 141321" src="https://github.com/user-attachments/assets/f5d9e8c2-9ffb-4d6e-be51-2e9a25557fd3" />
+<img width="233" height="155" alt="Screenshot 2026-12-18 141321" src="https://github.com/user-attachments/assets/55885e75-7186-4aa8-a95b-f0c88fc32e3c" />
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## 16.10.2026
 - [X] Spiel-Charakter erstellen
 - [X] Ein Raum für Labyrinth erstellen
@@ -118,11 +129,11 @@ Ich habe Aussehen komplett mit ASCII box-drawing characters geändert und "#" Bu
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## 18.12.2026 (Planung)
-- [ ] Advent of Code Tag 3 lösen
-- [ ] Beim labyrinth Ende ein Animation oder Ein Win Bildschirm machen
-- [ ] Charakter Bewegung für andere Keys erlauben (W,A,S,D)
-- [ ] Fertiges Prokekt Abschnitt im readme und Reflexion schreiben
-- [ ] Easy und Hard options wirklich funktionierbar machen
-- [ ] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
+- [X] Advent of Code Tag 3 lösen
+- [X] Beim labyrinth Ende ein Animation oder Ein Win Bildschirm machen
+- [X] Charakter Bewegung für andere Keys erlauben (W,A,S,D)
+- [X] Fertiges Prokekt Abschnitt im readme und Reflexion schreiben
+- [X] Easy und Hard options wirklich funktionierbar machen
+- [X] Falsche Wege verbessern, damit sie wirklich lang weitergehen und nicht nur aus kurze Dead ends entstehen
 
 ## 18.12.2026
