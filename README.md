@@ -5,12 +5,12 @@ Labyrinth Spiel
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Fertiges Projekt
 Mein Programm is ein Labyrinth Spiel mit Easy und Hard Optionen, Es gibt Rekord Zeit für beide Optionen und die werden immer gespeichert. Das Charakter kann man mit arrow keys oder mit wasd bewegen. Labyrinth Wände sind mit ASCII gemacht.
+
 <img width="233" height="155" alt="Screenshot 2026-12-18 141321" src="https://github.com/user-attachments/assets/5ebf9f3a-5a76-4d89-b8fe-a7b4125a7c51" />
+
 <img width="712" height="390" alt="Screenshot 2026-12-18 141440" src="https://github.com/user-attachments/assets/c200fa98-f7ed-4204-b534-ddd89be7139e" />
+
 <img width="265" height="121" alt="Screenshot 2026-12-18 141417" src="https://github.com/user-attachments/assets/edf0396e-2dbf-4fcb-bdcd-c017eb5e0f66" />
-
-
-
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## 16.10.2026
